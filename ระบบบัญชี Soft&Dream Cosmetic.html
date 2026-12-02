@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ระบบบัญชี Soft&Dream Cosmetic</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf5f7;--card:#fff;--tx:#2b2230;--mu:#7a6b80;--pr:#c2417a;--pr2:#f9dbe8;--bd:#efd9e2;--ok:#1f8a5b;--er:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1620;--card:#271f2c;--tx:#f3eaf5;--mu:#b3a3b8;--pr:#ef6fa6;--pr2:#3d2a47;--bd:#3d3144;--ok:#4cc48c;--er:#ff7b6b}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Sarabun',Tahoma,sans-serif;font-size:15px}
+header{background:linear-gradient(135deg,#c2417a,#8e3fa8);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{flex:none;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:8px 12px;border-radius:20px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+main{max-width:900px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:18px;color:var(--pr)}h3{margin:0 0 8px;font-size:15px}.sub{color:var(--mu);font-size:13px;margin:0 0 10px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{background:var(--pr2);font-weight:600;white-space:nowrap}.r{text-align:right;white-space:nowrap}.c{text-align:center}
+.tot td{font-weight:700;border-top:2px solid var(--tx)}.ind{padding-left:28px}.sec td{font-weight:700;background:var(--bg)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
+input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{background:var(--pr);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.g{background:var(--bd);color:var(--tx)}.x{background:none;border:0;color:var(--er);cursor:pointer;font-size:16px}
+.ok{color:var(--ok);font-weight:600}.er{color:var(--er);font-weight:600}.msg{margin-top:8px;font-size:13px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kpi div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}.kpi b{display:block;font-size:18px;color:var(--pr)}.kpi span{font-size:12px;color:var(--mu)}
+.al{background:color-mix(in srgb,var(--er) 14%,var(--card));color:var(--er);border:1px solid var(--er);padding:10px 14px;margin:10px 14px;border-radius:10px;font-weight:600}
+</style></head><body>
+<header><h1>🧴 บริษัท Soft&Dream Cosmetic จำกัด</h1><p>ระบบบัญชีธุรกิจซื้อ-ขายสินค้า · สกุลเงินบาท (THB) · เริ่มใช้ระบบ 1 มกราคม 2569</p></header>
+<nav id="nav"></nav><div id="al"></div><main id="app"></main>
+<script>
+const MON=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const ACC=[['11','เงินสด','สินทรัพย์','d'],['13','ลูกหนี้การค้า','สินทรัพย์','d'],['14','วัสดุสิ้นเปลือง','สินทรัพย์','d'],['15','อุปกรณ์ในการขาย','สินทรัพย์','d'],['21','เจ้าหนี้การค้า','หนี้สิน','c'],['31','ทุน-ดรีมซอฟ','ส่วนของเจ้าของ','c'],['32','ถอนใช้ส่วนตัว','ส่วนของเจ้าของ','d'],['41','รายได้จากการขาย','รายได้','c'],['42','รับคืนสินค้า','รายได้ (หัก)*','d'],['51','เงินเดือน','ค่าใช้จ่าย','d'],['52','ค่าโฆษณา','ค่าใช้จ่าย','d'],['53','ค่าสาธารณูปโภค','ค่าใช้จ่าย','d'],['54','ค่าเช่า','ค่าใช้จ่าย','d'],['62','ส่งคืนสินค้า','ต้นทุนขาย (หัก)*','c']];
+const A=Object.fromEntries(ACC.map(a=>[a[0],a]));
+const BOOKS={
+ buy:{n:'สมุดรายวันซื้อ',t:[['ซื้อสินค้าเป็นเงินเชื่อ','15','21']]},
+ sell:{n:'สมุดรายวันขาย',t:[['ขายสินค้าเป็นเงินเชื่อ','13','41']]},
+ rec:{n:'สมุดรายวันรับเงิน',t:[['เจ้าของนำเงินสดมาลงทุน','11','31'],['ขายสินค้าเป็นเงินสด','11','41'],['รับชำระหนี้จากลูกค้า','11','13'],['รับเช็คจากขายเครื่องสำอาง','11','41']]},
+ pay:{n:'สมุดรายวันจ่ายเงิน',t:[['ซื้อสินค้าเป็นเงินสด','15','11'],['ซื้อวัสดุสิ้นเปลืองเป็นเงินสด','14','11'],['จ่ายค่าเช่าร้าน','54','11'],['จ่ายค่าโฆษณา','52','11'],['จ่ายค่าน้ำและค่าไฟฟ้า','53','11'],['จ่ายเงินเดือนพนักงาน','51','11'],['จ่ายชำระหนี้ให้เจ้าหนี้','21','11'],['เจ้าของถอนเงินสดไปใช้ส่วนตัว','32','11']]},
+ gen:{n:'สมุดรายวันทั่วไป',t:[['ส่งคืนสินค้าที่ซื้อเป็นเงินเชื่อ','21','62'],['รับคืนสินค้าที่ขายเป็นเงินเชื่อ','42','13']]}};
+const SEED=[['07-01','rec',0,500000],['07-02','pay',0,40000],['07-05','buy',0,15000],['07-06','rec',1,70000],['07-09','sell',0,30000],['07-10','pay',2,8000],['07-12','pay',1,5000],['07-14','rec',1,10000],['07-17','rec',3,20000],['07-19','pay',7,2000],['07-20','rec',2,15000],['07-21','pay',6,10000],['07-23','pay',3,2000],['07-25','pay',4,1200],['07-28','pay',5,12000]];
+function seed(){return SEED.map((s,i)=>{const t=BOOKS[s[1]].t[s[2]];return{id:i+1,date:'2026-'+s[0],book:s[1],desc:t[0],dr:t[1],cr:t[2],amt:s[3],p:(t[1]=='13'||t[2]=='13')?'ลูกค้า ก':(t[1]=='21'||t[2]=='21')?'ฉวีวรรณ':''}})}
+let E,tab='home',inv=0,ledSel='all',flash='';function takeFlash(){const x=flash;flash='';return x?'<span class="ok">'+x+'</span>':''}
+try{E=JSON.parse(localStorage.getItem('dsE5'))}catch(e){}
+if(!E)E=seed();
+E.forEach(e=>{if(e.dr=='61')e.dr='15';if(e.cr=='61')e.cr='15'});
+try{if(!localStorage.getItem('fx6')){E.forEach(e=>{if(e.date=='2026-07-06'){e.cr='41';if(![e.dr,e.cr].some(c=>c=='13'||c=='21'))e.p=''}});save();localStorage.setItem('fx6','1')}}catch(x){}
+try{if(!localStorage.getItem('fx17')){[['2026-07-17','rec','รับเช็คจากขายเครื่องสำอาง','11','41',20000],['2026-07-19','pay','เจ้าของถอนเงินสดไปใช้ส่วนตัว','32','11',2000]].forEach(z=>{let e=E.find(q=>q.date==z[0]);if(!e){e={id:Date.now()+Math.random(),date:z[0]};E.push(e)}Object.assign(e,{book:z[1],desc:z[2],dr:z[3],cr:z[4],amt:z[5],p:''})});save();localStorage.setItem('fx17','1')}}catch(er){}
+function save(){try{localStorage.setItem('dsE5',JSON.stringify(E))}catch(e){}}
+const f=n=>n.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dt=s=>{const[y,m,d]=s.split('-');return `${+d} ${MON[+m-1]} ${+y+543}`};
+const srt=()=>[...E].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+function bal(c){let v=0;E.forEach(e=>{if(e.dr==c)v+=e.amt;if(e.cr==c)v-=e.amt});return A[c][3]=='d'?v:-v}
+const TABS=[['home','ภาพรวม'],['coa','ผังบัญชี'],['buy','สมุดซื้อ'],['sell','สมุดขาย'],['rec','สมุดรับเงิน'],['pay','สมุดจ่ายเงิน'],['gen','สมุดทั่วไป'],['led','แยกประเภททั่วไป'],['ar','บัญชีย่อยลูกหนี้'],['ap','บัญชีย่อยเจ้าหนี้'],['tb','งบทดลอง'],['is','งบกำไรขาดทุน'],['bs','งบแสดงฐานะการเงิน']];
+function nav(){document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
+function go(t){tab=t;nav();render();scrollTo(0,0)}
+const opt=(s)=>ACC.map(a=>`<option value="${a[0]}" ${a[0]==s?'selected':''}>${a[0]} ${a[1]}</option>`).join('');
+function journal(b){
+ const k=BOOKS[b],rows=srt().filter(e=>e.book==b);let D=0;
+ const tr=rows.map(e=>{D+=e.amt;return `<tr><td>${dt(e.date)}</td><td>เดบิต ${A[e.dr][1]}</td><td class="c">${e.dr}</td><td class="r">${f(e.amt)}</td><td class="r"></td><td rowspan="2"><button class="x" title="ลบ" onclick="del(${e.id})">🗑</button></td></tr><tr><td></td><td class="ind">เครดิต ${A[e.cr][1]}<br><small style="color:var(--mu)">(${e.desc}${e.p?' · '+e.p:''})</small></td><td class="c">${e.cr}</td><td class="r"></td><td class="r">${f(e.amt)}</td></tr>`}).join('');
+ return `<div class="card"><h2>${k.n}</h2><p class="sub">เลือกประเภทรายการ ใส่จำนวนเงิน ระบบจะบันทึกเดบิต-เครดิตให้อัตโนมัติ</p>
+ <div class="form"><div><label>วันที่</label><input type="date" id="fd" value="${rows.length?rows[rows.length-1].date:'2026-07-01'}"></div>
+ <div><label>ประเภทรายการ</label><select id="ft" onchange="cust()">${k.t.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('')}<option value="x">กำหนดเอง...</option></select></div>
+ <div><label>จำนวนเงิน (บาท)</label><input type="number" id="fa" min="0" step="0.01" placeholder="0.00"></div><div id="pp" style="display:none"><label>ชื่อลูกหนี้/เจ้าหนี้</label><input id="fp" list="pl" placeholder="เช่น ลูกค้า ก"><datalist id="pl">${parties().map(x=>`<option value="${x}">`).join('')}</datalist></div>
+ <button class="btn" onclick="add('${b}')">+ บันทึกรายการ</button></div>
+ <div class="form" id="cu" style="display:none;margin-top:10px"><div><label>รายละเอียด</label><input id="fx" placeholder="อธิบายรายการ"></div><div><label>เดบิต</label><select id="fdr" onchange="pf()">${opt('11')}</select></div><div><label>เครดิต</label><select id="fcr" onchange="pf()">${opt('41')}</select></div></div>
+ <div class="msg" id="msg">${takeFlash()}</div></div>
+ <div class="card tw"><table><tr><th>วันที่</th><th>รายการ</th><th>เลขที่บัญชี</th><th class="r">เดบิต</th><th class="r">เครดิต</th><th></th></tr>${tr||'<tr><td colspan=6 class="c">ยังไม่มีรายการ</td></tr>'}
+ <tr class="tot"><td colspan="3">รวม</td><td class="r">${f(D)}</td><td class="r">${f(D)}</td><td></td></tr></table></div>`}
+function cust(){document.getElementById('cu').style.display=document.getElementById('ft').value=='x'?'grid':'none';pf()}
+function parties(){return[...new Set(E.map(e=>e.p).filter(Boolean))]}
+function pf(){const v=document.getElementById('ft').value,q=v=='x'?[document.getElementById('fdr').value,document.getElementById('fcr').value]:[BOOKS[tab].t[v][1],BOOKS[tab].t[v][2]];document.getElementById('pp').style.display=(q.includes('13')||q.includes('21'))?'block':'none'}
+function add(b){const v=document.getElementById('ft').value,a=+document.getElementById('fa').value,d=document.getElementById('fd').value,m=document.getElementById('msg');
+ let t,dr,cr;if(v=='x'){dr=fdr.value;cr=fcr.value;t=fx.value||'รายการอื่น';if(dr==cr){m.innerHTML='<span class="er">บัญชีเดบิตและเครดิตต้องไม่ซ้ำกัน</span>';return}}else{const q=BOOKS[b].t[v];t=q[0];dr=q[1];cr=q[2]}
+ if(!d||!(a>0)){m.innerHTML='<span class="er">กรุณาใส่วันที่และจำนวนเงินให้ถูกต้อง</span>';return}
+ const sc=[dr,cr].includes('13')?'13':[dr,cr].includes('21')?'21':'',p=(document.getElementById('fp').value||'').trim();
+ if(sc&&!p){m.innerHTML='<span class="er">กรุณาระบุชื่อลูกหนี้/เจ้าหนี้ เพื่อผ่านรายการไปบัญชีแยกประเภทย่อย</span>';return}
+ E.push({id:Date.now(),date:d,book:b,desc:t,dr,cr,amt:a,p:sc?p:''});save();
+ flash='✔ ผ่านรายการไปบัญชีแยกประเภททั่วไป ('+A[dr][1]+', '+A[cr][1]+')'+(sc?' และบัญชีแยกประเภทย่อย'+(sc=='13'?'ลูกหนี้':'เจ้าหนี้')+' ('+p+') แล้ว':' แล้ว');render()}
+function del(id){if(confirm('ต้องการลบรายการนี้หรือไม่?')){E=E.filter(e=>e.id!=id);save();render()}}
+function ledger(){
+ const LA=()=>ACC.filter(a=>!(['42','62'].includes(a[0])&&!E.some(e=>e.dr==a[0]||e.cr==a[0])));
+ const cs=LA().filter(a=>ledSel=='all'||a[0]==ledSel);
+ const cards=cs.map(a=>{let r=0;const rows=srt().filter(e=>e.dr==a[0]||e.cr==a[0]).map(e=>{const d=e.dr==a[0];r+=(d?e.amt:-e.amt)*(a[3]=='d'?1:-1);return `<tr><td>${dt(e.date)}</td><td>${e.desc}<br><small style="color:var(--mu)">${BOOKS[e.book].n}</small></td><td class="r">${d?f(e.amt):''}</td><td class="r">${d?'':f(e.amt)}</td><td class="r">${f(r)}</td></tr>`}).join('');
+ return `<div class="card"><h3>${a[0]} ${a[1]} <small style="color:var(--mu)">(${a[2]})</small></h3><div class="tw"><table><tr><th>วันที่</th><th>รายการ</th><th class="r">เดบิต</th><th class="r">เครดิต</th><th class="r">คงเหลือ</th></tr>${rows||'<tr><td colspan=5 class="c">-</td></tr>'}</table></div></div>`}).join('');
+ return `<div class="card"><h2>บัญชีแยกประเภททั่วไป</h2><p class="sub">ทุกรายการที่บันทึกในสมุดรายวันถูกผ่านรายการมาที่นี่อัตโนมัติ</p><label>เลือกบัญชี</label><select onchange="ledSel=this.value;render()"><option value="all">ทุกบัญชี</option>${LA().map(a=>`<option value="${a[0]}" ${ledSel==a[0]?'selected':''}>${a[0]} ${a[1]}</option>`).join('')}</select></div>`+cards}
+function subl(code){
+ const nm=code=='13'?'ลูกหนี้การค้า':'เจ้าหนี้การค้า',sg=code=='13'?1:-1,N='(ไม่ระบุชื่อ)';
+ const rel=srt().filter(e=>e.dr==code||e.cr==code),ps=[...new Set(rel.map(e=>e.p||N))];let sum=0;
+ const cards=ps.map(p=>{let r=0;const rows=rel.filter(e=>(e.p||N)==p).map(e=>{const d=e.dr==code;r+=(d?e.amt:-e.amt)*sg;return `<tr><td>${dt(e.date)}</td><td>${e.desc}<br><small style="color:var(--mu)">${BOOKS[e.book].n}</small></td><td class="r">${d?f(e.amt):''}</td><td class="r">${d?'':f(e.amt)}</td><td class="r">${f(r)}</td></tr>`}).join('');sum+=r;
+  return `<div class="card"><h3>${p}</h3><div class="tw"><table><tr><th>วันที่</th><th>รายการ</th><th class="r">เดบิต</th><th class="r">เครดิต</th><th class="r">คงเหลือ</th></tr>${rows}<tr class="tot"><td colspan="4">ยอดคงเหลือ</td><td class="r">${f(r)}</td></tr></table></div></div>`}).join('');
+ const gl=bal(code),ok=Math.abs(sum-gl)<.005;
+ return `<div class="card"><h2>บัญชีแยกประเภทย่อย${nm}</h2><p class="sub">ผ่านรายการอัตโนมัติจากสมุดรายวันทุกเล่ม แยกตามชื่อ${code=='13'?'ลูกหนี้':'เจ้าหนี้'}แต่ละราย</p><table><tr><td>ยอดรวมบัญชีย่อยทุกราย</td><td class="r">${f(sum)}</td></tr><tr><td>ยอดบัญชีคุมยอด ${code} ${nm} (แยกประเภททั่วไป)</td><td class="r">${f(gl)}</td></tr></table><p class="msg">${ok?'<span class="ok">✔ ยอดรวมบัญชีย่อยเท่ากับบัญชีคุมยอด</span>':'<span class="er">✖ ยอดไม่เท่ากัน</span>'}</p></div>`+(cards||'<div class="card">ยังไม่มีรายการ</div>')}
+function tbal(){let D=0,C=0;const rows=ACC.map(a=>{const v=bal(a[0]);if(Math.abs(v)<.005)return'';const dr=(a[3]=='d')==(v>0),x=Math.abs(v);dr?D+=x:C+=x;return `<tr><td>${a[0]}</td><td>${a[1]}</td><td class="r">${dr?f(x):''}</td><td class="r">${dr?'':f(x)}</td></tr>`}).join('');return{rows,D,C}}
+function statements(){
+ const s=bal('41'),ret=bal('42'),pu=bal('15'),pr=bal('62'),ns=s-ret,np=pu-pr,cogs=np-inv,gp=ns-cogs;
+ const ex=['51','52','53','54'].map(c=>[A[c][1],bal(c)]),te=ex.reduce((a,b)=>a+b[1],0);return{s,ret,pu,pr,ns,np,cogs,gp,ex,te,ni:gp-te}}
+function chk(){const t=tbal(),d=Math.abs(t.D-t.C);document.getElementById('al').innerHTML=d<.005?'':`<div class="al">⚠ แจ้งเตือน: ยอดเดบิต (${f(t.D)}) ไม่เท่ากับยอดเครดิต (${f(t.C)}) ผลต่าง ${f(d)} บาท กรุณาตรวจสอบรายการบัญชี</div>`}
+function render(){chk();const el=document.getElementById('app');
+ if(BOOKS[tab]){el.innerHTML=journal(tab);pf();return}
+ if(tab=='home'){const S=statements(),t=tbal();el.innerHTML=`<div class="kpi"><div><b>${f(bal('11'))}</b><span>เงินสด</span></div><div><b>${f(bal('13'))}</b><span>ลูกหนี้การค้า</span></div><div><b>${f(bal('21'))}</b><span>เจ้าหนี้การค้า</span></div><div><b>${f(S.ni)}</b><span>กำไร(ขาดทุน)สุทธิ</span></div></div>
+ <div class="card"><h2>ยินดีต้อนรับ</h2><p>ระบบนี้บันทึกรายการค้าลงสมุดรายวัน 5 เล่ม ผ่านรายการไปยังบัญชีแยกประเภท และจัดทำงบทดลอง งบกำไรขาดทุน และงบแสดงฐานะการเงินให้อัตโนมัติ (ระบบสินค้าคงเหลือแบบงวด)</p>
+ <p>สถานะงบทดลอง: ${Math.abs(t.D-t.C)<.005?'<span class="ok">✔ ยอดเดบิตเท่ากับเครดิต ('+f(t.D)+' บาท)</span>':'<span class="er">✖ ยอดไม่เท่ากัน</span>'}</p>
+ <p class="sub">ข้อมูลบันทึกในเบราว์เซอร์ของคุณ · มีรายการค้า ${E.length} รายการ (ข้อมูลตัวอย่างเดือน ก.ค. 2569)</p>
+ <button class="btn g" onclick="if(confirm('คืนค่าเป็นข้อมูลตัวอย่าง 15 รายการ?')){E=seed();save();render()}">คืนค่าข้อมูลตัวอย่าง</button>
+ <button class="btn g" onclick="if(confirm('ลบรายการทั้งหมด?')){E=[];save();render()}">ล้างข้อมูลทั้งหมด</button></div>`}
+ if(tab=='coa')el.innerHTML=`<div class="card tw"><h2>ผังบัญชี</h2><p class="sub">* บัญชีที่ระบบเพิ่มให้ เพื่อรองรับรายการค้า (ส่งคืนสินค้า รับคืนสินค้า) · บัญชี 15 ใช้บันทึกการซื้อสินค้า</p><table><tr><th>เลขที่</th><th>ชื่อบัญชี</th><th>หมวด</th><th>ยอดคงเหลือปกติ</th></tr>${ACC.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]=='d'?'เดบิต':'เครดิต'}</td></tr>`).join('')}</table></div>`;
+ if(tab=='led')el.innerHTML=ledger();
+ if(tab=='ar'||tab=='ap')el.innerHTML=subl(tab=='ar'?'13':'21');
+ if(tab=='tb'){const t=tbal();el.innerHTML=`<div class="card tw"><h2>งบทดลอง</h2><p class="sub">บริษัท Soft&Dream Cosmetic จำกัด · ณ วันที่ 31 กรกฎาคม 2569<br>จัดทำจากยอดคงเหลือของบัญชีแยกประเภททั่วไปทุกบัญชีอัตโนมัติ</p><table><tr><th>เลขที่</th><th>ชื่อบัญชี</th><th class="r">ยอดคงเหลือเดบิต</th><th class="r">ยอดคงเหลือเครดิต</th></tr>${t.rows}<tr class="tot"><td colspan="2">รวม</td><td class="r">${f(t.D)}</td><td class="r">${f(t.C)}</td></tr></table><p class="msg">${Math.abs(t.D-t.C)<.005?'<span class="ok">✔ ยอดเดบิตเท่ากับยอดเครดิต งบทดลองสมดุล</span>':'<span class="er">⚠ ยอดเดบิตไม่เท่ากับยอดเครดิต ผลต่าง '+f(Math.abs(t.D-t.C))+' บาท</span>'}</p></div>`}
+ if(tab=='is'){const S=statements();el.innerHTML=`<div class="card tw"><h2>งบกำไรขาดทุน</h2><p class="sub">สำหรับงวดสิ้นสุดวันที่ 31 กรกฎาคม 2569</p>
+ <div style="max-width:260px;margin-bottom:10px"><label>สินค้าคงเหลือปลายงวด (บาท)</label><input type="number" min="0" value="${inv}" onchange="inv=+this.value||0;render()"></div>
+ <table><tr class="sec"><td colspan="2">รายได้</td></tr><tr><td class="ind">ขายสินค้า</td><td class="r">${f(S.s)}</td></tr><tr><td class="ind">หัก รับคืนสินค้า</td><td class="r">(${f(S.ret)})</td></tr><tr><td>ขายสุทธิ</td><td class="r">${f(S.ns)}</td></tr>
+ <tr class="sec"><td colspan="2">ต้นทุนขาย</td></tr><tr><td class="ind">ซื้อสินค้า (บัญชี 15)</td><td class="r">${f(S.pu)}</td></tr><tr><td class="ind">หัก ส่งคืนสินค้า</td><td class="r">(${f(S.pr)})</td></tr><tr><td class="ind">ซื้อสุทธิ</td><td class="r">${f(S.np)}</td></tr><tr><td class="ind">หัก สินค้าคงเหลือปลายงวด</td><td class="r">(${f(inv)})</td></tr><tr><td>ต้นทุนขาย</td><td class="r">${f(S.cogs)}</td></tr>
+ <tr class="tot"><td>กำไรขั้นต้น</td><td class="r">${f(S.gp)}</td></tr>
+ <tr class="sec"><td colspan="2">ค่าใช้จ่ายในการดำเนินงาน</td></tr>${S.ex.map(x=>`<tr><td class="ind">${x[0]}</td><td class="r">${f(x[1])}</td></tr>`).join('')}<tr><td>รวมค่าใช้จ่าย</td><td class="r">${f(S.te)}</td></tr>
+ <tr class="tot"><td>กำไร(ขาดทุน)สุทธิ</td><td class="r">${f(S.ni)}</td></tr></table><p class="sub">หมายเหตุ: โจทย์ไม่ระบุสินค้าคงเหลือปลายงวด จึงตั้งต้นเป็น 0 บาท กรอกยอดตรวจนับจริงได้ที่ช่องด้านบน</p></div>`}
+ if(tab=='bs'){const S=statements(),cap=bal('31'),dw=bal('32'),eq=cap+S.ni-dw,as=bal('11')+bal('13')+bal('14')+inv,li=bal('21');
+ el.innerHTML=`<div class="card tw"><h2>งบแสดงฐานะการเงิน</h2><p class="sub">ณ วันที่ 31 กรกฎาคม 2569</p><table>
+ <tr class="sec"><td colspan="2">สินทรัพย์</td></tr><tr><td class="ind">เงินสด</td><td class="r">${f(bal('11'))}</td></tr><tr><td class="ind">ลูกหนี้การค้า</td><td class="r">${f(bal('13'))}</td></tr>${inv?`<tr><td class="ind">สินค้าคงเหลือ</td><td class="r">${f(inv)}</td></tr>`:''}<tr><td class="ind">วัสดุสิ้นเปลือง</td><td class="r">${f(bal('14'))}</td></tr><tr class="tot"><td>รวมสินทรัพย์</td><td class="r">${f(as)}</td></tr>
+ <tr class="sec"><td colspan="2">หนี้สิน</td></tr><tr><td class="ind">เจ้าหนี้การค้า</td><td class="r">${f(li)}</td></tr><tr><td>รวมหนี้สิน</td><td class="r">${f(li)}</td></tr>
+ <tr class="sec"><td colspan="2">ส่วนของเจ้าของ</td></tr><tr><td class="ind">ทุน-ดรีมซอฟ</td><td class="r">${f(cap)}</td></tr><tr><td class="ind">บวก กำไร(ขาดทุน)สุทธิ</td><td class="r">${f(S.ni)}</td></tr><tr><td class="ind">หัก ถอนใช้ส่วนตัว</td><td class="r">(${f(dw)})</td></tr><tr><td>รวมส่วนของเจ้าของ</td><td class="r">${f(eq)}</td></tr>
+ <tr class="tot"><td>รวมหนี้สินและส่วนของเจ้าของ</td><td class="r">${f(li+eq)}</td></tr></table><p class="msg">${Math.abs(as-li-eq)<.005?'<span class="ok">✔ สินทรัพย์ = หนี้สิน + ส่วนของเจ้าของ</span>':'<span class="er">✖ งบไม่สมดุล</span>'}</p></div>`}}
+nav();render();
+</script></body></html>
